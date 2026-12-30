@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img">
+<defs>
+  <style>
+    text { font-family: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #0f172a; }
+    .title { font-size: 17px; font-weight: 700; }
+    .subtitle { font-size: 12px; fill: #64748b; }
+    .label { font-size: 12px; fill: #0f172a; }
+    .small { font-size: 11px; fill: #64748b; }
+    .data { font-size: 11px; font-weight: 600; }
+  </style>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+  </filter>
+</defs>
+<rect width="1000" height="560" rx="14" fill="#ffffff"/>
+<text x="32" y="38" class="title">North West England Cryogenic Network — Busiest Day Dispatch (Day 1)</text>
+<text x="32" y="59" class="subtitle">Real 30-tank / 6-tanker generated instance · optimised HH/ALNS routes · Trafford Park depot</text>
+<rect x="30" y="82" width="700" height="446" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="130.0" y1="82" x2="130.0" y2="528" stroke="#eef2f7"/>
+<line x1="230.0" y1="82" x2="230.0" y2="528" stroke="#eef2f7"/>
+<line x1="330.0" y1="82" x2="330.0" y2="528" stroke="#eef2f7"/>
+<line x1="430.0" y1="82" x2="430.0" y2="528" stroke="#eef2f7"/>
+<line x1="530.0" y1="82" x2="530.0" y2="528" stroke="#eef2f7"/>
+<line x1="630.0" y1="82" x2="630.0" y2="528" stroke="#eef2f7"/>
+<line x1="30" y1="156.3" x2="730" y2="156.3" stroke="#eef2f7"/>
+<line x1="30" y1="230.7" x2="730" y2="230.7" stroke="#eef2f7"/>
+<line x1="30" y1="305.0" x2="730" y2="305.0" stroke="#eef2f7"/>
+<line x1="30" y1="379.3" x2="730" y2="379.3" stroke="#eef2f7"/>
+<line x1="30" y1="453.7" x2="730" y2="453.7" stroke="#eef2f7"/>
+<path d="M342.8,297.8 L162.7,129.4 L175.0,113.9 L270.0,154.6 L300.1,168.2 L342.8,297.8" fill="none" stroke="#0f766e" stroke-width="2.2" opacity="0.72" stroke-linejoin="round"/>
+<polygon points="342.8,297.8 336.3,291.5 344.3,288.9" fill="#0f766e" opacity="0.85"/>
+<path d="M342.8,297.8 L370.5,294.5 L424.8,399.3 L414.9,404.4 L342.8,297.8" fill="none" stroke="#2563eb" stroke-width="2.2" opacity="0.72" stroke-linejoin="round"/>
+<polygon points="342.8,297.8 350.7,302.0 343.7,306.7" fill="#2563eb" opacity="0.85"/>
+<path d="M342.8,297.8 L365.2,130.8 L342.8,297.8" fill="none" stroke="#d97706" stroke-width="2.2" opacity="0.72" stroke-linejoin="round"/>
+<polygon points="342.8,297.8 339.6,289.3 348.0,290.4" fill="#d97706" opacity="0.85"/>
+<path d="M342.8,297.8 L196.7,364.4 L342.8,297.8" fill="none" stroke="#dc2626" stroke-width="2.2" opacity="0.72" stroke-linejoin="round"/>
+<polygon points="342.8,297.8 337.3,304.9 333.8,297.2" fill="#dc2626" opacity="0.85"/>
+<path d="M342.8,297.8 L117.1,435.8 L342.8,297.8" fill="none" stroke="#7c3aed" stroke-width="2.2" opacity="0.72" stroke-linejoin="round"/>
+<polygon points="342.8,297.8 338.2,305.5 333.8,298.3" fill="#7c3aed" opacity="0.85"/>
+<path d="M342.8,297.8 L298.6,484.4 L284.2,496.1 L62.6,335.4 L161.0,300.6 L369.0,139.2 L342.8,297.8" fill="none" stroke="#0891b2" stroke-width="2.2" opacity="0.72" stroke-linejoin="round"/>
+<polygon points="342.8,297.8 339.9,289.2 348.2,290.6" fill="#0891b2" opacity="0.85"/>
+<path d="M342.8,297.8 L164.8,303.7 L342.8,297.8" fill="none" stroke="#db2777" stroke-width="2.2" opacity="0.72" stroke-linejoin="round"/>
+<polygon points="342.8,297.8 335.0,302.2 334.7,293.8" fill="#db2777" opacity="0.85"/>
+<path d="M342.8,297.8 L137.8,434.5 L342.8,297.8" fill="none" stroke="#65a30d" stroke-width="2.2" opacity="0.72" stroke-linejoin="round"/>
+<polygon points="342.8,297.8 338.5,305.7 333.8,298.7" fill="#65a30d" opacity="0.85"/>
+<path d="M342.8,297.8 L263.1,152.7 L342.8,297.8" fill="none" stroke="#0f766e" stroke-width="2.2" opacity="0.72" stroke-linejoin="round"/>
+<polygon points="342.8,297.8 335.2,292.8 342.6,288.8" fill="#0f766e" opacity="0.85"/>
+<path d="M342.8,297.8 L276.4,154.2 L415.1,219.1 L342.8,297.8" fill="none" stroke="#2563eb" stroke-width="2.2" opacity="0.72" stroke-linejoin="round"/>
+<polygon points="342.8,297.8 345.0,289.0 351.2,294.8" fill="#2563eb" opacity="0.85"/>
+<path d="M342.8,297.8 L215.1,343.1 L78.0,342.0 L342.8,297.8" fill="none" stroke="#d97706" stroke-width="2.2" opacity="0.72" stroke-linejoin="round"/>
+<polygon points="342.8,297.8 335.6,303.2 334.2,294.9" fill="#d97706" opacity="0.85"/>
+<circle cx="419.4" cy="343.9" r="4.5" fill="#10b981" opacity="0.45"/>
+<circle cx="276.4" cy="154.2" r="7.5" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+<circle cx="161.0" cy="300.6" r="7.5" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+<circle cx="365.2" cy="130.8" r="7.5" fill="#d97706" stroke="#fff" stroke-width="1.5"/>
+<circle cx="415.1" cy="219.1" r="7.5" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
+<circle cx="78.0" cy="342.0" r="7.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+<text x="87.0" y="346.0" class="small" font-weight="700">NW-006</text>
+<circle cx="117.1" cy="435.8" r="7.5" fill="#d97706" stroke="#fff" stroke-width="1.5"/>
+<circle cx="424.8" cy="399.3" r="7.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+<text x="433.8" y="403.3" class="small" font-weight="700">NW-008</text>
+<circle cx="62.6" cy="335.4" r="7.5" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+<circle cx="162.7" cy="129.4" r="7.5" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
+<circle cx="270.0" cy="154.6" r="7.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+<text x="279.0" y="158.6" class="small" font-weight="700">NW-011</text>
+<circle cx="359.2" cy="245.0" r="4.5" fill="#2563eb" opacity="0.45"/>
+<circle cx="694.9" cy="349.8" r="4.5" fill="#dc2626" opacity="0.45"/>
+<circle cx="414.9" cy="404.4" r="7.5" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+<circle cx="297.4" cy="247.1" r="4.5" fill="#2563eb" opacity="0.45"/>
+<circle cx="396.3" cy="218.7" r="4.5" fill="#2563eb" opacity="0.45"/>
+<circle cx="263.1" cy="152.7" r="7.5" fill="#d97706" stroke="#fff" stroke-width="1.5"/>
+<circle cx="164.8" cy="303.7" r="7.5" fill="#d97706" stroke="#fff" stroke-width="1.5"/>
+<circle cx="348.7" cy="211.4" r="4.5" fill="#dc2626" opacity="0.45"/>
+<circle cx="298.6" cy="484.4" r="7.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+<text x="307.6" y="488.4" class="small" font-weight="700">NW-020</text>
+<circle cx="697.4" cy="364.1" r="4.5" fill="#dc2626" opacity="0.45"/>
+<circle cx="137.8" cy="434.5" r="7.5" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+<circle cx="369.0" cy="139.2" r="7.5" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+<circle cx="215.1" cy="343.1" r="7.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+<text x="224.1" y="347.1" class="small" font-weight="700">NW-024</text>
+<circle cx="200.7" cy="140.5" r="4.5" fill="#d97706" opacity="0.45"/>
+<circle cx="175.0" cy="113.9" r="7.5" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
+<circle cx="284.2" cy="496.1" r="7.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+<text x="293.2" y="500.1" class="small" font-weight="700">NW-027</text>
+<circle cx="196.7" cy="364.4" r="7.5" fill="#d97706" stroke="#fff" stroke-width="1.5"/>
+<circle cx="370.5" cy="294.5" r="7.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+<text x="379.5" y="298.5" class="small" font-weight="700">NW-029</text>
+<circle cx="300.1" cy="168.2" r="7.5" fill="#d97706" stroke="#fff" stroke-width="1.5"/>
+<rect x="334.8" y="289.8" width="16" height="16" rx="4" fill="#0f172a" stroke="#fff" stroke-width="2"/>
+<text x="355.8" y="301.8" class="data" fill="#0f172a">Trafford Park Hub</text>
+<rect x="752" y="90" width="218" height="252" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
+<text x="768" y="116" class="label" font-weight="700">Sector legend</text>
+<circle cx="774" cy="134" r="5.5" fill="#dc2626"/>
+<text x="788" y="138" class="small">Hospital</text>
+<circle cx="774" cy="158" r="5.5" fill="#2563eb"/>
+<text x="788" y="162" class="small">Manufacturing</text>
+<circle cx="774" cy="182" r="5.5" fill="#10b981"/>
+<text x="788" y="186" class="small">Food processing</text>
+<circle cx="774" cy="206" r="5.5" fill="#d97706"/>
+<text x="788" y="210" class="small">Chemicals</text>
+<circle cx="774" cy="230" r="5.5" fill="#0f172a"/>
+<text x="788" y="234" class="small">Depot (reload 45 min)</text>
+<text x="768" y="276" class="label" font-weight="700">Day 1 dispatch</text>
+<text x="768" y="298" class="small">11 tanker trips</text>
+<text x="768" y="316" class="small">22 customer deliveries</text>
+<text x="768" y="334" class="small">231,911 L loaded</text>
+<rect x="752" y="362" width="218" height="166" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>
+<text x="768" y="388" class="label" font-weight="700" fill="#0f766e">Schedule quality</text>
+<text x="768" y="414" class="small">Operational cost</text>
+<text x="954" y="414" class="data" text-anchor="end" fill="#0f766e">£12,951</text>
+<text x="768" y="439" class="small">vs baseline</text>
+<text x="954" y="439" class="data" text-anchor="end" fill="#0f766e">-4.47%</text>
+<text x="768" y="464" class="small">Distance saved</text>
+<text x="954" y="464" class="data" text-anchor="end" fill="#0f766e">-13.18%</text>
+<text x="768" y="489" class="small">Feasibility</text>
+<text x="954" y="489" class="data" text-anchor="end" fill="#0f766e">100% feasible</text>
+<text x="32" y="552" class="small">Large markers = customers visited on Day 1 (busiest dispatch day). Route colour = vehicle trip. Hospital codes labelled for clarity.</text>
+</svg>

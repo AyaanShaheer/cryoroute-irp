@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="456" viewBox="0 0 1000 456" role="img">
+<defs>
+  <style>
+    text { font-family: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #0f172a; }
+    .title { font-size: 17px; font-weight: 700; }
+    .subtitle { font-size: 12px; fill: #64748b; }
+    .label { font-size: 12px; fill: #0f172a; }
+    .small { font-size: 11px; fill: #64748b; }
+    .data { font-size: 11px; font-weight: 600; }
+  </style>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+  </filter>
+</defs>
+<rect width="1000" height="456" rx="14" fill="#ffffff"/>
+<text x="32" y="38" class="title">Selection Hyper-Heuristic Telemetry (30 Tanks, 6 Tankers)</text>
+<text x="32" y="59" class="subtitle">Real run · seed 42 · 500 iterations in 0.43s · £13,556 → £12,951 (4.47% cost, 13.18% distance)</text>
+<text x="62" y="94" class="label" font-weight="700">Objective convergence (GBP)</text>
+<line x1="62" y1="364.0" x2="582" y2="364.0" stroke="#e2e8f0"/>
+<text x="54" y="368.0" class="small" text-anchor="end">£12,881</text>
+<line x1="62" y1="301.0" x2="582" y2="301.0" stroke="#e2e8f0"/>
+<text x="54" y="305.0" class="small" text-anchor="end">£13,134</text>
+<line x1="62" y1="238.0" x2="582" y2="238.0" stroke="#e2e8f0"/>
+<text x="54" y="242.0" class="small" text-anchor="end">£13,388</text>
+<line x1="62" y1="175.0" x2="582" y2="175.0" stroke="#e2e8f0"/>
+<text x="54" y="179.0" class="small" text-anchor="end">£13,641</text>
+<line x1="62" y1="112.0" x2="582" y2="112.0" stroke="#e2e8f0"/>
+<text x="54" y="116.0" class="small" text-anchor="end">£13,895</text>
+<text x="62.0" y="384" class="small" text-anchor="middle">0</text>
+<text x="322.0" y="384" class="small" text-anchor="middle">250</text>
+<text x="582.0" y="384" class="small" text-anchor="middle">500</text>
+<text x="322.0" y="404" class="small" text-anchor="middle">iteration</text>
+<path d="M62.0,196.3 L72.4,186.0 L76.6,210.6 L82.8,210.6 L84.9,271.2 L93.2,260.9 L103.6,129.4 L114.0,269.9 L124.4,142.9 L134.8,167.8 L145.2,167.8 L155.6,265.1 L166.0,223.1 L176.4,145.6 L186.8,261.7 L194.1,303.8 L197.2,303.8 L205.5,314.9 L207.6,314.9 L218.0,314.9 L220.1,321.8 L228.4,321.8 L238.8,337.8 L249.2,337.8 L259.6,337.8 L270.0,337.8 L280.4,337.8 L290.8,317.9 L301.2,337.8 L311.6,337.8 L322.0,337.8 L332.4,337.8 L342.8,337.8 L353.2,328.5 L363.6,328.5 L374.0,328.5 L382.3,341.0 L384.4,341.0 L394.8,341.0 L405.2,341.0 L415.6,341.0 L418.7,344.2 L422.9,346.6 L426.0,346.6 L436.4,346.6 L446.8,346.6 L457.2,346.6 L467.6,346.6 L478.0,346.6 L488.4,346.6 L498.8,346.6 L509.2,346.6 L519.6,346.6 L530.0,346.6 L540.4,346.6 L550.8,344.2 L561.2,344.2 L571.6,344.2 L582.0,344.2" fill="none" stroke="#94a3b8" stroke-width="1.4" opacity="0.8"/>
+<path d="M62.0,196.3 L72.4,196.3 L76.6,210.6 L82.8,210.6 L84.9,271.2 L93.2,271.2 L103.6,271.2 L114.0,271.2 L124.4,271.2 L134.8,271.2 L145.2,271.2 L155.6,271.2 L166.0,271.2 L176.4,271.2 L186.8,271.2 L194.1,303.8 L197.2,303.8 L205.5,314.9 L207.6,314.9 L218.0,314.9 L220.1,321.8 L228.4,321.8 L238.8,337.8 L249.2,337.8 L259.6,337.8 L270.0,337.8 L280.4,337.8 L290.8,337.8 L301.2,337.8 L311.6,337.8 L322.0,337.8 L332.4,337.8 L342.8,337.8 L353.2,337.8 L363.6,337.8 L374.0,337.8 L382.3,341.0 L384.4,341.0 L394.8,341.0 L405.2,341.0 L415.6,341.0 L418.7,344.2 L422.9,346.6 L426.0,346.6 L436.4,346.6 L446.8,346.6 L457.2,346.6 L467.6,346.6 L478.0,346.6 L488.4,346.6 L498.8,346.6 L509.2,346.6 L519.6,346.6 L530.0,346.6 L540.4,346.6 L550.8,346.6 L561.2,346.6 L571.6,346.6 L582.0,346.6" fill="none" stroke="#0f766e" stroke-width="2.6"/>
+<line x1="74" y1="126" x2="98" y2="126" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="104" y="130" class="small">accepted candidate</text>
+<line x1="74" y1="144" x2="98" y2="144" stroke="#0f766e" stroke-width="2.6"/>
+<text x="104" y="148" class="small">global best</text>
+<text x="640" y="94" class="label" font-weight="700">Learned LLH selection weights</text>
+<text x="640" y="126" class="small">shift_visit_day</text>
+<rect x="790" y="115" width="170" height="13" rx="4" fill="#f1f5f9"/>
+<rect x="790" y="115" width="120.0" height="13" rx="4" fill="#0f766e"/>
+<text x="916.0" y="126" class="data" fill="#0f172a">1.44</text>
+<text x="640" y="157" class="small">shaw_cluster_retime</text>
+<rect x="790" y="146" width="170" height="13" rx="4" fill="#f1f5f9"/>
+<rect x="790" y="146" width="102.5" height="13" rx="4" fill="#2563eb"/>
+<text x="898.5" y="157" class="data" fill="#0f172a">1.23</text>
+<text x="640" y="188" class="small">worst_visit_retime</text>
+<rect x="790" y="177" width="170" height="13" rx="4" fill="#f1f5f9"/>
+<rect x="790" y="177" width="90.8" height="13" rx="4" fill="#2563eb"/>
+<text x="886.8" y="188" class="data" fill="#0f172a">1.09</text>
+<text x="640" y="219" class="small">insert_urgent_visit</text>
+<rect x="790" y="208" width="170" height="13" rx="4" fill="#f1f5f9"/>
+<rect x="790" y="208" width="86.5" height="13" rx="4" fill="#94a3b8"/>
+<text x="882.5" y="219" class="data" fill="#0f172a">1.04</text>
+<text x="640" y="250" class="small">geo_cluster_sync</text>
+<rect x="790" y="239" width="170" height="13" rx="4" fill="#f1f5f9"/>
+<rect x="790" y="239" width="84.1" height="13" rx="4" fill="#94a3b8"/>
+<text x="880.1" y="250" class="data" fill="#0f172a">1.01</text>
+<text x="640" y="281" class="small">day_consolidation</text>
+<rect x="790" y="270" width="170" height="13" rx="4" fill="#f1f5f9"/>
+<rect x="790" y="270" width="83.8" height="13" rx="4" fill="#94a3b8"/>
+<text x="879.8" y="281" class="data" fill="#0f172a">1.00</text>
+<text x="640" y="312" class="small">prune_redundant_visit</text>
+<rect x="790" y="301" width="170" height="13" rx="4" fill="#f1f5f9"/>
+<rect x="790" y="301" width="83.5" height="13" rx="4" fill="#94a3b8"/>
+<text x="879.5" y="312" class="data" fill="#0f172a">1.00</text>
+<text x="640" y="343" class="small">swap_customer_days</text>
+<rect x="790" y="332" width="170" height="13" rx="4" fill="#f1f5f9"/>
+<rect x="790" y="332" width="83.5" height="13" rx="4" fill="#94a3b8"/>
+<text x="879.5" y="343" class="data" fill="#0f172a">1.00</text>
+<text x="32" y="440" class="small">Adaptive roulette-wheel weights update every 25 iterations · 8 low-level heuristics compete on accepted improvements and global bests</text>
+</svg>
