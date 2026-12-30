@@ -247,7 +247,9 @@ class HyperHeuristicSolver:
                         min_dist = min(min_dist, self.instance.distance_matrix[c_idx][nb])
                 # Slight preference for later feasible day (fewer total refills across horizon)
                 delay_bonus = -4.0 * (cand_d - start_d)
-                day_load_bonus = -2.0 if (target_day_bias and target_day_bias.get(cand_d, 0) > 0) else 0.0
+                day_load_bonus = (
+                    -2.0 if (target_day_bias and target_day_bias.get(cand_d, 0) > 0) else 0.0
+                )
                 candidates.append((min_dist + delay_bonus + day_load_bonus, cand_d))
 
             if not candidates:
@@ -474,54 +476,58 @@ class HyperHeuristicSolver:
             llh_name = self.LLH_NAMES[int(self.rng.choice(len(self.LLH_NAMES), p=probs))]
 
             cand_plan = self._apply_llh(llh_name, current_plan, current_invs)
-            cand_sched, cand_eval, cand_invs = self._build_and_evaluate(cand_plan)
-
             stats[llh_name].calls += 1
             seg_calls[llh_name] += 1
 
-            delta = cand_eval.objective_value - current_eval.objective_value
             accepted = False
+            is_new_best = False
 
-            if delta < -1e-6:
-                accepted = True
-            elif self.config.acceptance == "simulated_annealing":
-                if temp > 1e-4:
-                    prob = math.exp(-delta / temp)
-                    if float(self.rng.random()) < prob:
-                        accepted = True
-            else:
-                # Great Deluge acceptance
-                if cand_eval.objective_value <= gd_level:
-                    accepted = True
-
-            if accepted:
-                current_plan = cand_plan
-                current_sched = cand_sched
-                current_eval = cand_eval
-                current_invs = cand_invs
-                stats[llh_name].accepted += 1
+            # Skip evaluation & rewards on neutral no-op moves
+            if cand_plan != current_plan:
+                cand_sched, cand_eval, cand_invs = self._build_and_evaluate(cand_plan)
+                delta = cand_eval.objective_value - current_eval.objective_value
 
                 if delta < -1e-6:
-                    stats[llh_name].improvements += 1
-                    seg_scores[llh_name] += 4.0
+                    accepted = True
+                elif self.config.acceptance == "simulated_annealing":
+                    if temp > 1e-4:
+                        prob = math.exp(-delta / temp)
+                        if float(self.rng.random()) < prob:
+                            accepted = True
                 else:
-                    seg_scores[llh_name] += 1.0
+                    # Great Deluge acceptance
+                    if cand_eval.objective_value <= gd_level:
+                        accepted = True
 
-                # Update global best (strictly prefer feasible over infeasible if equal)
-                is_new_best = (
-                    cand_eval.objective_value < best_eval.objective_value - 1e-6
-                    or (
-                        cand_eval.is_feasible
-                        and not best_eval.is_feasible
-                        and cand_eval.objective_value <= best_eval.objective_value
+                if accepted:
+                    current_plan = cand_plan
+                    current_sched = cand_sched
+                    current_eval = cand_eval
+                    current_invs = cand_invs
+                    stats[llh_name].accepted += 1
+
+                    if delta < -1e-6:
+                        stats[llh_name].improvements += 1
+                        seg_scores[llh_name] += 4.0
+                    elif abs(delta) > 1e-6:
+                        # Small exploration credit only when objective genuinely changed
+                        seg_scores[llh_name] += 0.5
+
+                    # Update global best (strictly prefer feasible over infeasible if equal)
+                    is_new_best = (
+                        cand_eval.objective_value < best_eval.objective_value - 1e-6
+                        or (
+                            cand_eval.is_feasible
+                            and not best_eval.is_feasible
+                            and cand_eval.objective_value <= best_eval.objective_value
+                        )
                     )
-                )
-                if is_new_best:
-                    best_plan = self._copy_plan(cand_plan)
-                    best_sched = cand_sched
-                    best_eval = cand_eval
-                    stats[llh_name].global_bests += 1
-                    seg_scores[llh_name] += 12.0
+                    if is_new_best:
+                        best_plan = self._copy_plan(cand_plan)
+                        best_sched = cand_sched
+                        best_eval = cand_eval
+                        stats[llh_name].global_bests += 1
+                        seg_scores[llh_name] += 12.0
 
             # Cool temperature / lower Great Deluge water level
             temp *= self.config.cooling_rate
@@ -539,9 +545,7 @@ class HyperHeuristicSolver:
                     seg_calls[name] = 0
 
             # Record convergence trajectory periodically and on global bests
-            if it % 10 == 0 or it == self.config.max_iterations or (
-                accepted and cand_eval.objective_value == best_eval.objective_value
-            ):
+            if it % 10 == 0 or it == self.config.max_iterations or is_new_best:
                 convergence.append(
                     ConvergencePoint(
                         iteration=it,
@@ -561,12 +565,16 @@ class HyperHeuristicSolver:
         elapsed = round(time.perf_counter() - t_start, 3)
 
         cost_red = (
-            100.0 * (baseline_eval.operational_cost - final_eval.operational_cost) / baseline_eval.operational_cost
+            100.0
+            * (baseline_eval.operational_cost - final_eval.operational_cost)
+            / baseline_eval.operational_cost
             if baseline_eval.operational_cost > 0
             else 0.0
         )
         dist_red = (
-            100.0 * (baseline_eval.total_distance_km - final_eval.total_distance_km) / baseline_eval.total_distance_km
+            100.0
+            * (baseline_eval.total_distance_km - final_eval.total_distance_km)
+            / baseline_eval.total_distance_km
             if baseline_eval.total_distance_km > 0
             else 0.0
         )

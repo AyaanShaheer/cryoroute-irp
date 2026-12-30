@@ -1,0 +1,11 @@
+customers,vehicles,acceptance,feasible,baseline_cost_gbp,opt_cost_gbp,cost_savings_pct,baseline_dist_km,opt_dist_km,dist_savings_pct,iterations,solve_time_sec,twin_service_level_pct,twin_hosp_so_prob_pct
+30,6,simulated_annealing,True,13555.82,12790.31,5.65,3764.98,3293.35,12.53,800,0.535,98.88,0.0
+30,6,great_deluge,True,13555.82,12578.44,7.21,3764.98,3213.74,14.64,800,0.464,98.93,5.0
+50,10,simulated_annealing,True,22614.1,21178.29,6.35,6428.01,5848.52,9.02,800,1.164,97.83,15.0
+50,10,great_deluge,True,22614.1,21341.37,5.63,6428.01,5917.51,7.94,800,0.89,98.37,15.0
+100,18,simulated_annealing,True,44735.43,42425.73,5.16,13245.92,11953.09,9.76,700,2.757,97.95,25.0
+100,18,great_deluge,True,44735.43,43550.47,2.65,13245.92,12331.29,6.9,700,2.651,97.14,95.0
+200,35,simulated_annealing,True,83411.46,83383.16,0.03,23793.05,23713.46,0.33,500,5.917,86.64,100.0
+200,35,great_deluge,True,83411.46,83411.46,0.0,23793.05,23793.05,0.0,500,6.286,86.93,100.0
+300,52,simulated_annealing,True,128472.52,127137.25,1.04,37388.08,36696.7,1.85,400,9.241,79.37,100.0
+300,52,great_deluge,True,128472.52,128299.7,0.13,37388.08,37150.02,0.64,400,8.926,78.89,100.0

@@ -7,7 +7,9 @@ from collections import defaultdict
 from src.models.domain import EvaluationResult, ProblemInstance, Schedule
 
 # Hard constraint penalty multipliers (applied to objective_value during search)
+PENALTY_VEHICLE_OVERLOAD_BASE = 25000.0
 PENALTY_VEHICLE_OVERLOAD_PER_L = 100.0
+PENALTY_SHIFT_VIOLATION_BASE = 25000.0
 PENALTY_SHIFT_OVERTIME_PER_HR = 2500.0
 PENALTY_TANK_OVERFLOW_PER_L = 120.0
 PENALTY_LOCK_VIOLATION = 25000.0
@@ -77,7 +79,10 @@ def evaluate_schedule(
 
         if route_load > vehicle.capacity + 1e-6:
             capacity_violations += 1
-            constraint_penalty += (route_load - vehicle.capacity) * PENALTY_VEHICLE_OVERLOAD_PER_L
+            constraint_penalty += (
+                PENALTY_VEHICLE_OVERLOAD_BASE
+                + (route_load - vehicle.capacity) * PENALTY_VEHICLE_OVERLOAD_PER_L
+            )
 
         key = (route.day, route.vehicle_id)
         vehicle_day_hours[key] += route_time
@@ -94,7 +99,10 @@ def evaluate_schedule(
 
         if total_duty_hours > vehicle.max_shift_hours + 1e-6:
             shift_violations += 1
-            constraint_penalty += (total_duty_hours - vehicle.max_shift_hours) * PENALTY_SHIFT_OVERTIME_PER_HR
+            constraint_penalty += (
+                PENALTY_SHIFT_VIOLATION_BASE
+                + (total_duty_hours - vehicle.max_shift_hours) * PENALTY_SHIFT_OVERTIME_PER_HR
+            )
 
     # 3. Inventory Dynamics across Horizon (Tank overflow, stockout, safety stock, holding cost)
     inventory_trajectories: dict[int, list[float]] = {}

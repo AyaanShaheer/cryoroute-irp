@@ -5,8 +5,22 @@ from __future__ import annotations
 from src.models.domain import ProblemInstance, Route, Stop
 from src.models.evaluator import (
     PENALTY_SHIFT_OVERTIME_PER_HR,
+    PENALTY_SHIFT_VIOLATION_BASE,
+    PENALTY_VEHICLE_OVERLOAD_BASE,
     PENALTY_VEHICLE_OVERLOAD_PER_L,
 )
+
+
+def _overload_penalty(overload: float) -> float:
+    if overload <= 1e-6:
+        return 0.0
+    return PENALTY_VEHICLE_OVERLOAD_BASE + overload * PENALTY_VEHICLE_OVERLOAD_PER_L
+
+
+def _overtime_penalty(overtime: float) -> float:
+    if overtime <= 1e-6:
+        return 0.0
+    return PENALTY_SHIFT_VIOLATION_BASE + overtime * PENALTY_SHIFT_OVERTIME_PER_HR
 
 
 def route_distance(node_seq: list[int], dist_mat: list[list[float]]) -> float:
@@ -101,16 +115,25 @@ def route_day_stops(
                     prev_n = 0 if pos == 0 else nodes[pos - 1]
                     next_n = 0 if pos == len(nodes) else nodes[pos]
 
-                    delta_dist = dist_mat[prev_n][c_idx] + dist_mat[c_idx][next_n] - dist_mat[prev_n][next_n]
-                    delta_time = time_mat[prev_n][c_idx] + time_mat[c_idx][next_n] - time_mat[prev_n][next_n] + svc_hrs
+                    delta_dist = (
+                        dist_mat[prev_n][c_idx]
+                        + dist_mat[c_idx][next_n]
+                        - dist_mat[prev_n][next_n]
+                    )
+                    delta_time = (
+                        time_mat[prev_n][c_idx]
+                        + time_mat[c_idx][next_n]
+                        - time_mat[prev_n][next_n]
+                        + svc_hrs
+                    )
 
                     new_duty = cur_duty + delta_time
                     overtime = max(0.0, new_duty - v.max_shift_hours)
 
                     score = (
                         delta_dist * v.cost_per_km
-                        + overload * PENALTY_VEHICLE_OVERLOAD_PER_L
-                        + overtime * PENALTY_SHIFT_OVERTIME_PER_HR
+                        + _overload_penalty(overload)
+                        + _overtime_penalty(overtime)
                     )
                     if best_choice is None or score < best_choice[0]:
                         best_choice = (score, v.id, t_idx, pos)
@@ -128,8 +151,8 @@ def route_day_stops(
             score = (
                 fixed_delta
                 + rt_dist * v.cost_per_km
-                + overload * PENALTY_VEHICLE_OVERLOAD_PER_L
-                + overtime * PENALTY_SHIFT_OVERTIME_PER_HR
+                + _overload_penalty(overload)
+                + _overtime_penalty(overtime)
             )
             if best_choice is None or score < best_choice[0]:
                 best_choice = (score, v.id, -1, 0)
@@ -156,8 +179,17 @@ def route_day_stops(
             nodes = trip["nodes"]
             prev_n = 0 if chosen_pos == 0 else nodes[chosen_pos - 1]
             next_n = 0 if chosen_pos == len(nodes) else nodes[chosen_pos]
-            delta_dist = dist_mat[prev_n][c_idx] + dist_mat[c_idx][next_n] - dist_mat[prev_n][next_n]
-            delta_time = time_mat[prev_n][c_idx] + time_mat[c_idx][next_n] - time_mat[prev_n][next_n] + svc_hrs
+            delta_dist = (
+                dist_mat[prev_n][c_idx]
+                + dist_mat[c_idx][next_n]
+                - dist_mat[prev_n][next_n]
+            )
+            delta_time = (
+                time_mat[prev_n][c_idx]
+                + time_mat[c_idx][next_n]
+                - time_mat[prev_n][next_n]
+                + svc_hrs
+            )
 
             nodes.insert(chosen_pos, c_idx)
             trip["qtys"][c_idx] = qty
